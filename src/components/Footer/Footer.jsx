@@ -14,7 +14,8 @@ import {
 export default function SimpleFooter() {
   const quickLinks = [
     { label: "Home", href: "/" },
-    { label: "About Us", href: "/about" },
+    { label: "About Us", href: "/About" },
+    {label: "Contact Us", href: "/Contact" },
    
   ];
 

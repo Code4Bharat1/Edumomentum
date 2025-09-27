@@ -9,20 +9,16 @@ const Animated = ({ children, delay = 0 }) => {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // We only set it to visible (true) when intersecting, but never back to false
-        // This ensures the animation only triggers once when scrolling down to it.
         if (entry.isIntersecting) {
           setIsVisible(true);
         }
       },
-      // rootMargin set to check visibility outside the viewport boundaries
       { root: null, rootMargin: "-100px", threshold: 0.1 }
     );
 
     if (ref.current) observer.observe(ref.current);
 
     return () => {
-      // Clean up the observer when the component unmounts or ref changes
       if (ref.current) observer.unobserve(ref.current);
     };
   }, []);
@@ -30,7 +26,6 @@ const Animated = ({ children, delay = 0 }) => {
   return (
     <div
       ref={ref}
-      // Optimized transition: duration set to 700ms for a snappier look
       className={`transition-all duration-700 ease-out ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       }`}
@@ -42,7 +37,6 @@ const Animated = ({ children, delay = 0 }) => {
 };
 
 const About = () => {
-  // Icon components (unchanged)
   const RocketIcon = () => (
     <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
       <path
@@ -98,33 +92,34 @@ const About = () => {
           </Animated>
         </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Cards - Fixed for equal height and mobile alignment */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Animated delay={300}>
-            <div className="group relative bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-white/20">
-              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center text-white shadow-lg mb-6">
+            <div className="group relative bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-white/20 h-full flex flex-col">
+              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center text-white shadow-lg mb-6 flex-shrink-0">
                 <RocketIcon />
               </div>
-              <h2 className="text-2xl font-bold text-[#051d40] mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#051d40] mb-4 flex-shrink-0">
                 About Nex Core Alliance LLP
               </h2>
-              <p className="text-gray-700 leading-relaxed text-base lg:text-lg">
+              <p className="text-gray-700 leading-relaxed text-base lg:text-lg flex-grow">
                 Nex Core Alliance LLP is a visionary organization at the
                 forefront of driving change in STEM education, IT solutions, and
-                professional development.
+                professional development. We are committed to excellence and
+                innovation in everything we do.
               </p>
             </div>
           </Animated>
 
           <Animated delay={500}>
-            <div className="group relative bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-white/20">
-              <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-white shadow-lg mb-6">
+            <div className="group relative bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-white/20 h-full flex flex-col">
+              <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-white shadow-lg mb-6 flex-shrink-0">
                 <LightBulbIcon />
               </div>
-              <h2 className="text-2xl font-bold text-[#051d40] mb-4">
-                Our Mission
+              <h2 className="text-xl sm:text-2xl font-bold text-[#051d40] mb-4 flex-shrink-0">
+                Our Vision
               </h2>
-              <p className="text-gray-700 leading-relaxed text-base lg:text-lg">
+              <p className="text-gray-700 leading-relaxed text-base lg:text-lg flex-grow">
                 Founded with the core belief that education and technology are
                 the twin pillars of progress, Nex Core Alliance LLP seeks to
                 create a sustainable impact through its brands: ISRC,
@@ -134,19 +129,19 @@ const About = () => {
           </Animated>
         </div>
 
-        {/* Values */}
+        {/* Values - Fixed for mobile alignment */}
         <Animated delay={700}>
-          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-3xl p-8 lg:p-12 border border-blue-100 max-w-7xl mx-auto mb-16">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl lg:text-4xl font-bold text-[#051d40] mb-4">
+          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-3xl p-6 sm:p-8 lg:p-12 border border-blue-100 max-w-7xl mx-auto mb-16">
+            <div className="text-center mb-8 sm:mb-12">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#051d40] mb-4">
                 Our Core Values
               </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
+              <p className="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">
                 The principles that drive everything we do
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {[
                 {
                   icon: RocketIcon,
@@ -171,16 +166,16 @@ const About = () => {
                 },
               ].map((value, index) => (
                 <Animated delay={800 + index * 150} key={index}>
-                  <div className="text-center group">
+                  <div className="text-center group h-full flex flex-col">
                     <div
-                      className={`w-20 h-20 bg-gradient-to-r ${value.color} rounded-2xl flex items-center justify-center mx-auto mb-6 text-white shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                      className={`w-16 sm:w-20 h-16 sm:h-20 bg-gradient-to-r ${value.color} rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 text-white shadow-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}
                     >
                       <value.icon />
                     </div>
-                    <h3 className="text-xl font-bold text-[#051d40] mb-4">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#051d40] mb-3 sm:mb-4 flex-shrink-0">
                       {value.title}
                     </h3>
-                    <p className="text-gray-600 leading-relaxed">
+                    <p className="text-gray-600 leading-relaxed text-sm sm:text-base flex-grow">
                       {value.description}
                     </p>
                   </div>
@@ -190,24 +185,24 @@ const About = () => {
           </div>
         </Animated>
 
-        {/* CTA */}
+        {/* CTA - Fixed for mobile */}
         <Animated delay={1200}>
           <div className="text-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-            <div className="bg-gradient-to-r from-[#051d40] to-[#1976d2] rounded-3xl p-8 lg:p-12 text-white">
-              <h2 className="text-3xl lg:text-4xl font-bold mb-4">
+            <div className="bg-gradient-to-r from-[#051d40] to-[#1976d2] rounded-3xl p-6 sm:p-8 lg:p-12 text-white">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4">
                 Ready to Shape the Future?
               </h2>
-              <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
+              <p className="text-blue-100 text-base sm:text-lg mb-6 sm:mb-8 max-w-2xl mx-auto">
                 Join us in our mission to revolutionize education and
                 technology. Let's build something extraordinary together.
               </p>
               <a
                 href="/Contact"
-                className="inline-flex items-center px-8 py-4 bg-white text-[#051d40] font-semibold rounded-2xl hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-lg"
+                className="inline-flex items-center px-6 sm:px-8 py-3 sm:py-4 bg-white text-[#051d40] font-semibold rounded-2xl hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-lg text-sm sm:text-base"
               >
                 Get In Touch
                 <svg
-                  className="w-5 h-5 ml-2"
+                  className="w-4 h-4 sm:w-5 sm:h-5 ml-2"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -223,18 +218,6 @@ const About = () => {
             </div>
           </div>
         </Animated>
-
-        <style jsx>{`
-          @keyframes float {
-            0%,
-            100% {
-              transform: translateY(0px) rotate(0deg);
-            }
-            50% {
-              transform: translateY(-20px) rotate(180deg);
-            }
-          }
-        `}</style>
       </section>
     </div>
   );
