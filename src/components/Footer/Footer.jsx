@@ -1,190 +1,208 @@
-import Link from "next/link";
+import React from "react";
 import {
-  FaFacebook,
-  FaLinkedin,
-  FaInstagram,
-  FaYoutube,
-  FaWhatsapp,
-} from "react-icons/fa"; // Importing icons
+  Facebook,
+  Linkedin,
+  Instagram,
+  Youtube,
+  MessageCircle,
+  Mail,
+  Phone,
+  MapPin,
+  ExternalLink,
+} from "lucide-react";
 
-const Footer = () => {
+export default function SimpleFooter() {
+  const quickLinks = [
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
+   
+  ];
+
+  const policies = [
+    { label: "About", href: "/policies/about" },
+    { label: "Contact", href: "/policies/contact" },
+    { label: "Terms and Conditions", href: "/policies/termsandcondition" },
+    { label: "Privacy Policy", href: "/policies/privacy" },
+    { label: "Product Pricing", href: "/policies/product-pricing" },
+    { label: "Delivery Policy", href: "/policies/delivery-policy" },
+    { label: "Cancellation Policy", href: "/policies/cancellation-policy" },
+    { label: "Refund Policy", href: "/policies/refund-policy" },
+  ];
+
+  const socialLinks = [
+    {
+      icon: Facebook,
+      href: "https://www.facebook.com/profile.php?id=61570113656994",
+      color: "#1877F2",
+    },
+    {
+      icon: Linkedin,
+      href: "https://www.linkedin.com/company/105730702/admin/dashboard/",
+      color: "#0A66C2",
+    },
+    {
+      icon: Instagram,
+      href: "https://www.instagram.com/nexcorealliance/",
+      color: "#E4405F",
+    },
+    {
+      icon: Youtube,
+      href: "https://www.youtube.com/channel/UCYqpIltw48XxkMRLC-HCgag",
+      color: "#FF0000",
+    },
+  ];
+
   return (
-    <footer className="bg-blue-200 text-black relative mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
-        {/* Follow Us Section */}
-        {/* <div>
-          <h4 className="text-2xl font-semibold mb-4">Follow Us</h4>
-          <div className="flex space-x-6 mb-6">
-            <a
-              href="https://www.facebook.com/profile.php?id=61570113656994"
-              className="hover:opacity-75"
-              aria-label="Facebook"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaFacebook className="h-8 w-8" color="#1877F2" />
-            </a>
-            <a
-              href="https://www.linkedin.com/company/105730702/admin/dashboard/"
-              className="hover:opacity-75"
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaLinkedin className="h-8 w-8" color="#0A66C2" />
-            </a>
-            <a
-              href="https://www.instagram.com/nexcorealliance/"
-              className="hover:opacity-75"
-              aria-label="Instagram"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaInstagram className="h-8 w-8" color="#E4405F" />
-            </a>
-            <a
-              href="https://www.youtube.com/channel/UCYqpIltw48XxkMRLC-HCgag"
-              className="hover:opacity-75"
-              aria-label="YouTube"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaYoutube className="h-8 w-8" color="#FF0000" />
-            </a>
+    <footer className="bg-white text-gray-800 mt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          {/* Company Info & Social */}
+          <div className="space-y-4 sm:space-y-6 text-center sm:text-left">
+            <div className="flex justify-center sm:justify-start items-center gap-3">
+              <img
+                src="/l.png"
+                alt="NexCoreAlliance Logo"
+                className="w-50 h-50 sm:w-50 sm:h-50 object-contain"
+              />
+            </div>
+            <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
+              Empowering education and innovation since 2011.
+            </p>
+
+            <div>
+              <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-gray-900">
+                Follow Us
+              </h4>
+              <div className="flex justify-center sm:justify-start space-x-3 sm:space-x-4">
+                {socialLinks.map((social, index) => {
+                  const IconComponent = social.icon;
+                  return (
+                    <a
+                      key={index}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-lg flex items-center justify-center shadow-sm hover:shadow-md transition-shadow duration-200"
+                      style={{ color: social.color }}
+                    >
+                      <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-        </div> */}
 
+          {/* Quick Links */}
+          <div className="text-center sm:text-left">
+            <h4 className="text-base sm:text-lg font-semibold mb-4 sm:mb-8 text-gray-900">Quick Links</h4>
+            <ul className="space-y-1.5 sm:space-y-2">
+              {quickLinks.map((link, index) => (
+                <li key={index}>
+                  <a
+                    href={link.href}
+                    className="text-sm sm:text-base text-gray-600 hover:text-blue-600 transition-colors duration-200"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
+          {/* Policies */}
+          <div className="text-center sm:text-left">
+            <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-gray-900">
+              Policies
+            </h4>
+            <ul className="space-y-1.5 sm:space-y-2">
+              {policies.map((policy, index) => (
+                <li key={index}>
+                  <a
+                    href={policy.href}
+                    className="text-sm sm:text-base text-gray-600 hover:text-blue-600 transition-colors duration-200 block"
+                  >
+                    {policy.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        {/* Policies Section */}
-        <div>
-          <h4 className="text-2xl font-semibold mb-4">Policies</h4>
-          <ul className="space-y-3">
-            <li>
-              <Link href="/policies/about" className="hover:text-lightBlue text-lg">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link href="/policies/contact" className="hover:text-lightBlue text-lg">
-                Contact
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/policies/termsandcondition"
-                className="hover:text-lightBlue text-lg"
-              >
-                Terms and Conditions
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/policies/privacy"
-                className="hover:text-lightBlue text-lg"
-              >
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/policies/product-pricing"
-                className="hover:text-lightBlue text-lg"
-              >
-                Product Pricing
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/policies/delivery-policy"
-                className="hover:text-lightBlue text-lg"
-              >
-                Delivery Policy
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/policies/cancellation-policy"
-                className="hover:text-lightBlue text-lg"
-              >
-                Cancellation Policy
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/policies/refund-policy"
-                className="hover:text-lightBlue text-lg"
-              >
-                Refund Policy
-              </Link>
-            </li>
-          </ul>
+          {/* Contact Info */}
+          <div className="text-center sm:text-left">
+            <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-gray-900">
+              Contact Us
+            </h4>
+            <div className="space-y-2 sm:space-y-3">
+              <div className="flex items-center justify-center sm:justify-start space-x-3">
+                <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 flex-shrink-0" />
+                <a
+                  href="mailto:nexcorealliance@gmail.com"
+                  className="text-xs sm:text-sm text-gray-600 hover:text-blue-600 transition-colors duration-200 break-all"
+                >
+                  nexcorealliance@gmail.com
+                </a>
+              </div>
+
+              <div className="flex items-center justify-center sm:justify-start space-x-3">
+                <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 flex-shrink-0" />
+                <a
+                  href="tel:+91 9920892689"
+                  className="text-sm sm:text-base text-gray-600 hover:text-green-600 transition-colors duration-200"
+                >
+                  +91 9920892689
+                </a>
+              </div>
+
+              <div className="flex items-start justify-center sm:justify-start space-x-3">
+                <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-red-600 mt-0.5 flex-shrink-0" />
+                <a
+                  href="https://maps.app.goo.gl/VBg1XznP8dy9dzGd6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs sm:text-sm text-gray-600 hover:text-red-600 transition-colors duration-200 flex items-center text-center sm:text-left"
+                >
+                  Off BKC, Mumbai, India 400070
+                  <ExternalLink className="w-3 h-3 ml-1 flex-shrink-0" />
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Contact Information */}
-        <div>
-          <h4 className="text-2xl font-semibold mb-4">Contact Us</h4>
-          <p className="text-lg mb-2">
-            <strong>Email:</strong>{" "}
-            <a
-              href="mailto:nexcorealliance@gmail.com"
-              className="hover:text-lightBlue"
-            >
-              nexcorealliance@gmail.com
-            </a>
-          </p>
-          <p className="text-lg mb-2">
-            <strong>Phone:</strong>{" "}
-            <a href="tel:+919594430295" className="hover:text-lightBlue">
-              +91 95944 30295
-            </a>
-          </p>
-          <p className="text-lg">
-            <strong>Address:</strong>{" "}
-            <a
-              href="https://maps.app.goo.gl/VBg1XznP8dy9dzGd6"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 hover:underline"
-            >
-              Off BKC, Mumbai, India 400070
-            </a>
-          </p>
+        {/* Bottom Section */}
+        <div className="border-t border-gray-300 mt-6 sm:mt-8 pt-4 sm:pt-6">
+          <div className="flex flex-col items-center space-y-3 sm:space-y-4 text-center">
+            <p className="text-sm sm:text-base text-gray-600">
+              Built with ❤️ and passion by{" "}
+              <a
+                href="https://code4bharat.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:text-blue-700 font-medium"
+              >
+                Code4Bharat
+              </a>
+            </p>
+            <p className="text-xs sm:text-sm text-gray-500">
+              © 2011 – {new Date().getFullYear()} NexCoreAlliance. All rights reserved.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* Sticky WhatsApp Icon */}
-      <div className="fixed bottom-4 right-4 z-50">
+      {/* WhatsApp Float Button */}
+      <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-50">
         <a
-          href="https://wa.me/9594430295"
+          href="https://wa.me/9920892689"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-lightBlue"
+          className="w-12 h-12 sm:w-14 sm:h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200"
         >
-          <FaWhatsapp className="h-16 w-16" color="#25D366" />
+          <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
         </a>
-      </div>
-
-      {/* Bottom Footer */}
-      <div className="bg-darkBlue text-center py-4 border-t border-gray-700">
-        <p className="text-sm sm:text-base mb-2">
-          Built with ❤️ and passion by{" "}
-          <a
-            href="https://code4bharat.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-lightBlue hover:underline"
-          >
-            Code4Bharat
-          </a>
-        </p>
-        <p className="text-sm sm:text-base">
-          &copy; 2011 &ndash; {new Date().getFullYear()} NexCoreAlliance. All rights
-          reserved.
-        </p>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}
