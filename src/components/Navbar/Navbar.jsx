@@ -1,28 +1,16 @@
-'use client';
+"use client";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BsArrowRight } from "react-icons/bs";
 import { HiMenu, HiX } from "react-icons/hi";
-import { FiChevronDown, FiChevronUp } from "react-icons/fi";
-
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
   const pathname = usePathname();
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  const toggleDropdown = () => {
-    setIsDropdownOpen(!isDropdownOpen);
-  };
-
-  const toggleMobileDropdown = () => {
-    setIsMobileDropdownOpen(!isMobileDropdownOpen);
   };
 
   useEffect(() => {
@@ -30,105 +18,67 @@ const Navbar = () => {
       if (!e.target.closest(".mobile-menu") && isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
       }
-      if (!e.target.closest(".dropdown") && isDropdownOpen) {
-        setIsDropdownOpen(false);
-      }
-      if (!e.target.closest(".mobile-dropdown") && isMobileDropdownOpen) {
-        setIsMobileDropdownOpen(false);
-      }
     };
 
     document.addEventListener("click", closeMenus);
-
     return () => {
       document.removeEventListener("click", closeMenus);
     };
-  }, [isMobileMenuOpen, isDropdownOpen, isMobileDropdownOpen]);
+  }, [isMobileMenuOpen]);
 
   const isActive = (path) => pathname === path;
 
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "About Us", href: "/About" },
+    
+  ];
+
   return (
-    <div className="w-full h-[10vh]">
-      {/* Desktop Navbar */}
-      <nav className="w-full h-full flex items-center justify-between px-4 md:px-20 relative">
+    <div className="w-full h-[10vh] bg-white/70 backdrop-blur-md shadow-sm fixed top-0 z-50">
+      <nav className="w-full h-full flex items-center justify-between px-6 md:px-16 relative">
         {/* Logo */}
-        <div className="logo relative">
+        <Link href="/">
           <Image
             src="/l.png"
             width={150}
             height={75}
             alt="Logo"
-            className="w-60 h-full md:w-[200px] md:h-[100px]"
+            className="w-40 h-auto md:w-52"
           />
-        </div>
+        </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex navlinks items-center gap-[2em]">
-          {/* <Link
-            href="/"
-            className={`group text-[1.1vw] font-syne-bold font-semibold cursor-pointer transition-all duration-300 ${isActive("/") ? "text-[#4A9BD3] underline" : ""}`}
-          >
-            <span className="group-hover:text-[#4A9BD3] group-hover:underline group-hover:animate-bounce">
-              Home
-            </span>
-          </Link> */}
-          {/* <div className="relative dropdown group">
-            <button
-              className={`text-[1.1vw] font-syne-bold font-semibold cursor-pointer flex items-center gap-2 transition-all duration-300 ${isActive("/webdesign") || isActive("/GoogleMyBusiness") || isActive("/seo") || isActive("/marketingsolution") || isActive("/youtube") ? "text-[#4A9BD3] underline" : ""}`}
-              onClick={toggleDropdown}
+        <div className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`relative text-[1rem] font-semibold transition-colors ${
+                isActive(link.href)
+                  ? "text-[#4A9BD3]"
+                  : "text-gray-800 hover:text-[#4A9BD3]"
+              }`}
             >
-              <span className="group-hover:text-[#4A9BD3] group-hover:underline">
-                Marketing Solution
-              </span>
-              {isDropdownOpen ? <FiChevronUp className="text-lg" /> : <FiChevronDown className="text-lg" />}
-            </button>
-            {isDropdownOpen && (
-              <div className="absolute top-8 left-0 bg-white border border-gray-200 shadow-lg rounded-lg w-64 z-50">
-                {[
-                  { name: "Website Management", link: "/webdesign" },
-                  { name: "Google My Business", link: "/GoogleMyBusiness" },
-                  { name: "SEO", link: "/seo" },
-                  { name: "Social Media Marketing", link: "/marketingsolution" },
-                  { name: "YouTube Marketing", link: "/youtube" },
-                ].map((item, index) => (
-                  <Link
-                    href={item.link}
-                    key={index}
-                    className={`block px-4 py-3 text-gray-700 hover:bg-[#4A9BD3] hover:text-white text-sm ${isActive(item.link) ? "text-[#4A9BD3]" : ""}`}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div> */}
-          {/* <Link
-            href="/aboutus"
-            className={`group text-[1.1vw] font-syne-bold font-semibold cursor-pointer transition-all duration-300 ${isActive("/aboutus") ? "text-[#4A9BD3] underline" : ""}`}
-          >
-            <span className="group-hover:text-[#4A9BD3] group-hover:underline group-hover:animate-bounce">
-              About Us
-            </span>
-          </Link> */}
-          {/* <Link
-            href="/Contactus"
-            className={`group text-[1.1vw] font-syne-bold font-semibold cursor-pointer transition-all duration-300 ${isActive("/Contactus") ? "text-[#4A9BD3] underline" : ""}`}
-          >
-            <span className="group-hover:text-[#4A9BD3] group-hover:underline group-hover:animate-bounce">
-              Contact
-            </span>
-          </Link> */}
+              {link.name}
+              <span
+                className={`absolute left-0 -bottom-1 h-[2px] w-full bg-[#4A9BD3] transition-transform origin-left scale-x-0 hover:scale-x-100 ${
+                  isActive(link.href) ? "scale-x-100" : ""
+                }`}
+              />
+            </Link>
+          ))}
         </div>
 
         {/* Let's Talk Button */}
         <div className="hidden md:flex">
           <Link
-            href="https://wa.me/9920892689"
+            href="/Contact"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 cursor-pointer px-10 py-3 bg-black text-white rounded-2xl transition-all duration-500 ease-in-out hover:bg-[#4A9BD3]"
+            className="flex items-center gap-3 px-6 py-2 bg-[#4A9BD3] text-white rounded-full shadow-md hover:shadow-lg hover:bg-[#3b82b6] transition-all"
           >
-            <span className="text-[1.2vw] font-syne-bold font-bold">Let's Talk</span>
+            Contact-Us
             <BsArrowRight />
           </Link>
         </div>
@@ -145,77 +95,31 @@ const Navbar = () => {
       </nav>
 
       {/* Mobile Menu */}
-      {/* {isMobileMenuOpen && ( */}
-        {/* // <div className="mobile-menu fixed top-0 right-0 w-[80%] h-full bg-black text-white flex flex-col items-center justify-center z-20"> */}
-          {/* <Link
-            href="/"
-            className={`group text-2xl font-semibold mb-6 cursor-pointer transition-all duration-300 ${isActive("/") ? "text-[#4A9BD3] underline" : ""}`}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            <span className="group-hover:text-[#4A9BD3] group-hover:underline group-hover:animate-bounce">
-              Home
-            </span>
-          </Link> */}
-          {/* <div className="mobile-dropdown">
-            <button
-              className={`group text-2xl font-semibold mb-6 cursor-pointer flex items-center gap-2 transition-all duration-300 ${isActive("/webdesign") || isActive("/GoogleMyBusiness") || isActive("/seo") || isActive("/marketingsolution") || isActive("/youtube") ? "text-[#4A9BD3] underline" : ""}`}
-              onClick={toggleMobileDropdown}
+      {isMobileMenuOpen && (
+        <div className="mobile-menu fixed top-0 right-0 w-[80%] h-full bg-gray-900 text-white flex flex-col items-center justify-center z-20 rounded-l-2xl shadow-xl">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`text-2xl mb-6 ${
+                isActive(link.href) ? "text-[#4A9BD3]" : "hover:text-[#4A9BD3]"
+              }`}
+              onClick={() => setIsMobileMenuOpen(false)}
             >
-              <span className="group-hover:text-[#4A9BD3] group-hover:underline group-hover:animate-bounce">
-                Marketing Solution
-              </span>
-              {isMobileDropdownOpen ? <FiChevronUp className="text-lg" /> : <FiChevronDown className="text-lg" />}
-            </button>
-            {isMobileDropdownOpen && (
-              <div className="bg-gray-800 rounded-lg px-4 py-3 space-y-2">
-                {[
-                  { name: "Website Management", link: "/webdesign" },
-                  { name: "Google My Business", link: "/GoogleMyBusiness" },
-                  { name: "SEO", link: "/seo" },
-                  { name: "Social Media Marketing", link: "/marketingsolution" },
-                  { name: "YouTube Marketing", link: "/youtube" },
-                ].map((item, index) => (
-                  <Link
-                    href={item.link}
-                    key={index}
-                    className={`group text-xl font-semibold cursor-pointer block hover:bg-[#4A9BD3] hover:text-white px-4 py-2 ${isActive(item.link) ? "text-[#4A9BD3]" : ""}`}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div> */}
-          {/* <Link
-            href="/aboutus"
-            className={`group text-2xl font-semibold mb-6 cursor-pointer transition-all duration-300 ${isActive("/aboutus") ? "text-[#4A9BD3] underline" : ""}`}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            <span className="group-hover:text-[#4A9BD3] group-hover:underline group-hover:animate-bounce">
-              About Us
-            </span>
-          </Link> */}
-          {/* <Link
-            href="/Contactus"
-            className={`group text-2xl font-semibold mb-6 cursor-pointer transition-all duration-300 ${isActive("/Contactus") ? "text-[#4A9BD3] underline" : ""}`}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            <span className="group-hover:text-[#4A9BD3] group-hover:underline">
-              Contact
-            </span>
-          </Link> */}
-          {/* <Link
+              {link.name}
+            </Link>
+          ))}
+          <Link
             href="https://wa.me/9920892689"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 px-6 py-3 bg-[#4A9BD3] text-white text-lg rounded-lg hover:bg-teal-600"
+            className="mt-6 px-6 py-3 bg-[#4A9BD3] text-white text-lg rounded-full hover:bg-teal-600"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             Let's Talk
           </Link>
-        </div> */}
-      {/* )} */}
+        </div>
+      )}
     </div>
   );
 };
