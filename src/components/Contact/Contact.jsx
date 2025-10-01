@@ -254,7 +254,7 @@ Sent from Nexcore Alliance Website`;
     },
     {
       icon: FaInstagram,
-      href: "https://www.instagram.com/nexcorealliance/",
+      href: "https://www.instagram.com/nexcorealliancellp/",
       color: "hover:text-pink-500",
     },
     {

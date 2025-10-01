@@ -47,14 +47,14 @@ const Navbar = () => {
 
   const navLinks = [
     { name: "Home", href: "/" },
-    { name: "About Us", href: "/About" },
+    { name: "About Us", href: "/about" },
   ];
 
   return (
     <>
       {/* Main Navbar */}
-      <div className="w-full h-[10vh] min-h-[60px] bg-white/90 backdrop-blur-md shadow-sm fixed top-0 z-50">
-        <nav className="w-full h-full flex items-center px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 relative">
+      <div className="w-full h-[10vh] min-h-[60px] bg-white/90 backdrop-blur-md shadow-sm fixed top-0 z-50  select-none ">
+        <nav className="w-full h-full flex items-center px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 relative mb-20 ">
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
             <Image
@@ -62,7 +62,7 @@ const Navbar = () => {
               width={150}
               height={75}
               alt="Logo"
-              className="w-40 h-auto sm:w-44 md:w-48 lg:w-60 transition-all duration-200"
+              className="w-40 h-auto sm:w-44 md:w-50 lg:w-60 transition-all duration-200"
             />
           </Link>
 
@@ -95,7 +95,7 @@ const Navbar = () => {
 
             {/* Contact Button */}
             <Link
-              href="/Contact"
+              href="/contact"
               className="flex items-center gap-2 lg:gap-3 px-4 lg:px-6 py-2 bg-gradient-to-r from-[#4A9BD3] to-[#3b82b6] text-white text-sm lg:text-base font-medium rounded-full shadow-md hover:shadow-lg hover:scale-105 transform transition-all duration-300 ml-4"
             >
               <span>Contact-Us</span>
@@ -159,7 +159,7 @@ const Navbar = () => {
             ))}
 
             <Link
-              href="/Contact"
+              href="/contact"
               className="block text-lg font-normal text-gray-800 hover:text-[#4A9BD3] transition-colors duration-200"
               onClick={() => setIsMobileMenuOpen(false)}
             >

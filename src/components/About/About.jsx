@@ -1,5 +1,83 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+export const metadata = {
+  title: "About Us | EduMomentum – Empowering Education Through Innovation",
+  description:
+    "Learn more about EduMomentum, our mission, vision, and values in transforming education through innovation, technology, and learner-focused solutions.",
+  keywords: [
+    "EduMomentum",
+    "About EduMomentum",
+    "education platform",
+    "edtech company",
+    "education innovation",
+    "STEM education",
+    "digital learning",
+    "teaching tools",
+    "student empowerment",
+  ],
+  openGraph: {
+    title: "About Us | EduMomentum",
+    description:
+      "Discover EduMomentum’s journey, mission, and values – committed to reshaping the future of education through innovative solutions.",
+    url: "https://www.edumomentum.com/about",
+    siteName: "EduMomentum",
+    images: [
+      {
+        url: "https://www.edumomentum.com/images/about-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "About EduMomentum",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | EduMomentum – Empowering Education Through Innovation",
+    description:
+      "Learn more about EduMomentum’s mission and vision in transforming education through innovation and technology.",
+    images: ["https://www.edumomentum.com/images/about-og.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: "https://www.edumomentum.com/about",
+  },
+};
+<script type="application/ld+json">
+{`
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "url": "https://www.edumomentum.com/about",
+  "name": "About Us | EduMomentum",
+  "description": "Learn more about EduMomentum, our mission, vision, and values in transforming education through innovation, technology, and learner-focused solutions.",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "EduMomentum",
+    "url": "https://www.edumomentum.com",
+    "logo": "https://www.edumomentum.com/logo.png",
+    "sameAs": [
+      "https://www.facebook.com/edumomentum",
+      "https://www.linkedin.com/company/edumomentum",
+      "https://www.instagram.com/edumomentum",
+      "https://twitter.com/edumomentum"
+    ],
+    "foundingDate": "2023",
+    "founders": [
+      {
+        "@type": "Person",
+        "name": "Your Founder Name"
+      }
+    ],
+    "description": "EduMomentum is dedicated to transforming education with innovative solutions, resources, and tools for learners and educators worldwide."
+  }
+}
+`}
+</script>
+
 
 // Reusable Animated Component
 const Animated = ({ children, delay = 0 }) => {
@@ -197,7 +275,7 @@ const About = () => {
                 technology. Let's build something extraordinary together.
               </p>
               <a
-                href="/Contact"
+                href="/contact"
                 className="inline-flex items-center px-6 sm:px-8 py-3 sm:py-4 bg-white text-[#051d40] font-semibold rounded-2xl hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-lg text-sm sm:text-base"
               >
                 Get In Touch

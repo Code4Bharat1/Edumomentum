@@ -31,7 +31,7 @@ const WhyChooseUs = () => {
     <section
       ref={sectionRef}
       id="why-choose-us"
-      className="relative min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 text-slate-800 overflow-hidden"
+      className="relative min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 text-slate-800 overflow-hidden select-none"
     >
       {/* Animated background circles */}
       <div className="absolute inset-0">
