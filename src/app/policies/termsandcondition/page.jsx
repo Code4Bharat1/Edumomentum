@@ -1,9 +1,6 @@
 
-import Footer from "@/components/Footer/Footer";
-import Navbar from "@/components/Navbar/Navbar";
 import TermsAndConditions from "@/components/policies/TermsAndConditions";
 import React from "react";
-import Script from "next/script";
 
 // ✅ SEO Metadata
 export const metadata = {
@@ -46,9 +43,7 @@ const Page = () => {
   return (
     <>
       {/* ✅ Breadcrumb Schema */}
-      <Script
-        id="breadcrumb-json"
-        type="application/ld+json"
+      <script type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
@@ -77,11 +72,7 @@ const Page = () => {
         }}
       />
 
-      <main className="w-screen min-h-screen overflow-x-hidden bg-white">
-        <Navbar />
-        <TermsAndConditions />
-        <Footer />
-      </main>
+      <TermsAndConditions />
     </>
   );
 };

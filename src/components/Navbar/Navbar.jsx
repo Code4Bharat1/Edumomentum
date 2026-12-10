@@ -1,175 +1,79 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BsArrowRight } from "react-icons/bs";
-import { HiMenu, HiX } from "react-icons/hi";
+import { ArrowRight, Menu, X } from "lucide-react";
 
-const Navbar = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const navLinks = [
+  { name: "Home", href: "/" },
+  { name: "About Us", href: "/about" },
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  useEffect(() => {
-    const closeMenus = (e) => {
-      if (
-        !e.target.closest(".mobile-menu") &&
-        !e.target.closest(".mobile-menu-button") &&
-        isMobileMenuOpen
-      ) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("click", closeMenus);
-    return () => {
-      document.removeEventListener("click", closeMenus);
-    };
-  }, [isMobileMenuOpen]);
-
-  // Close mobile menu when window is resized to desktop
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768 && isMobileMenuOpen) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [isMobileMenuOpen]);
-
-  const isActive = (path) => pathname === path;
-
-  const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "About Us", href: "/about" },
-  ];
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <>
-      {/* Main Navbar */}
-      <div className="w-full h-[10vh] min-h-[60px] bg-white/90 backdrop-blur-md shadow-sm fixed top-0 z-50  select-none ">
-        <nav className="w-full h-full flex items-center px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 relative mb-20 ">
-          {/* Logo */}
-          <Link href="/" className="flex-shrink-0">
-            <Image
-              src="/l.png"
-              width={150}
-              height={75}
-              alt="Logo"
-              className="w-40 h-auto sm:w-44 md:w-50 lg:w-60 transition-all duration-200"
-            />
+    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur">
+      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link href="/" aria-label="Edu-Momentum home">
+          <Image src="/l.png" width={180} height={56} alt="Edu-Momentum LLP" className="h-14 w-auto" priority />
+        </Link>
+
+        <div className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => {
+            const active = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative py-2 text-[15px] font-semibold transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-blue-600 after:transition-transform after:duration-300 ${
+                  active ? "text-blue-600 after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:text-blue-600 hover:after:scale-x-100"
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
+          <Link href="/contact" className="btn-primary px-5 py-2.5 text-[15px]">
+            Contact us <ArrowRight className="h-4 w-4" />
           </Link>
+        </div>
 
-          {/* Spacer to push navigation to the right */}
-          <div className="flex-1"></div>
+        <button
+          type="button"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-slate-800 md:hidden"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </nav>
 
-          {/* Desktop Navigation Links + Contact Button Container */}
-          <div className="hidden md:flex items-center gap-5 lg:gap-8">
-            {/* Navigation Links */}
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`relative text-sm lg:text-base font-semibold transition-all duration-300 hover:scale-105 ${
-                  isActive(link.href)
-                    ? "text-[#4A9BD3]"
-                    : "text-gray-800 hover:text-[#4A9BD3]"
-                }`}
-              >
-                {link.name}
-                <span
-                  className={`absolute left-0 -bottom-1 h-[2px] w-full bg-[#4A9BD3] transition-transform duration-300 origin-left ${
-                    isActive(link.href)
-                      ? "scale-x-100"
-                      : "scale-x-0 hover:scale-x-100"
-                  }`}
-                />
-              </Link>
-            ))}
-
-            {/* Contact Button */}
+      {open && (
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[72px] bg-white px-4 pt-6 md:hidden">
+          {navLinks.map((link) => (
             <Link
-              href="/contact"
-              className="flex items-center gap-2 lg:gap-3 px-4 lg:px-6 py-2 bg-gradient-to-r from-[#4A9BD3] to-[#3b82b6] text-white text-sm lg:text-base font-medium rounded-full shadow-md hover:shadow-lg hover:scale-105 transform transition-all duration-300 ml-4"
+              key={link.href}
+              href={link.href}
+              className={`block border-b border-slate-100 py-4 text-xl font-semibold ${
+                pathname === link.href ? "text-blue-600" : "text-slate-800"
+              }`}
             >
-              <span>Contact-Us</span>
-              <BsArrowRight className="transition-transform duration-300" />
+              {link.name}
             </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
-            <button
-              className="mobile-menu-button text-2xl text-gray-800 hover:text-gray-600 transition-colors p-2"
-              onClick={toggleMobileMenu}
-              aria-label="Toggle mobile menu"
-            >
-              {isMobileMenuOpen ? <HiX /> : <HiMenu />}
-            </button>
-          </div>
-        </nav>
-      </div>
-
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className="fixed inset-0 bg-black/20 z-40 md:hidden"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
+          ))}
+          <Link href="/contact" className="btn-primary mt-6 w-full">
+            Contact us <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       )}
-
-      {/* Mobile Menu */}
-      <div
-        className={`mobile-menu fixed top-0 right-0 h-full w-[280px] bg-white z-50 transform transition-transform duration-300 ease-in-out md:hidden ${
-          isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-        {/* Close Button */}
-        <div className="flex justify-end p-6">
-          <button
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="text-gray-600 hover:text-gray-800 transition-colors"
-          >
-            <HiX size={24} />
-          </button>
-        </div>
-
-        {/* Navigation Links */}
-        <div className="px-8 pt-8">
-          <div className="space-y-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`block text-lg font-normal transition-colors duration-200 ${
-                  isActive(link.href)
-                    ? "text-[#4A9BD3]"
-                    : "text-gray-800 hover:text-[#4A9BD3]"
-                }`}
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.name}
-              </Link>
-            ))}
-
-            <Link
-              href="/contact"
-              className="block text-lg font-normal text-gray-800 hover:text-[#4A9BD3] transition-colors duration-200"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Get in Touch
-            </Link>
-          </div>
-        </div>
-      </div>
-    </>
+    </header>
   );
-};
-
-export default Navbar;
+}

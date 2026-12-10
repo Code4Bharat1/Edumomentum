@@ -1,8 +1,43 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-/* Inside your global CSS file (e.g., styles/globals.css) */
 
-*{
-    user-select: none;
+html {
+  scroll-behavior: smooth;
+}
+
+/* Long email addresses must wrap on phones instead of pushing the page sideways. */
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* One button pair for the whole site: lift on hover, press on click. */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
+  }
+  .btn-primary {
+    @apply btn bg-blue-600 text-white shadow-sm hover:bg-blue-700;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-800 hover:border-slate-400 hover:bg-slate-50;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white p-6 sm:p-8;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-wider text-blue-600;
+  }
 }

@@ -49,7 +49,7 @@ export default function TermsAndConditions() {
     {
       icon: Copyright,
       title: "Intellectual Property Rights",
-      color: "from-purple-500 to-purple-600",
+      color: "from-sky-500 to-sky-600",
       highlight: "Protected Content",
       content: [
         { text: "All course materials and content are owned by Edu-Momentum and protected by copyright.", type: "info" },
@@ -100,7 +100,7 @@ export default function TermsAndConditions() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 px-2 sm:px-4 py-8 sm:py-12 mt-10 select-none">
+    <div className="min-h-screen bg-white px-2 sm:px-4 py-8 sm:py-12">
       <div className="max-w-6xl mx-auto">
         {/* Header Section */}
         <div className={`text-center mb-8 sm:mb-12 transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>

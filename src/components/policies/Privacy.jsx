@@ -53,7 +53,7 @@ export default function PrivacyPolicy() {
       icon: Lock,
       title: "Data Security",
       highlight: "Bank-grade security",
-      color: "from-purple-500 to-purple-600",
+      color: "from-sky-500 to-sky-600",
       content: {
         description:
           "We take your data security seriously and have implemented the following measures:",
@@ -129,7 +129,7 @@ export default function PrivacyPolicy() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 px-4 py-12 mt-20 select-none">
+    <div className="min-h-screen bg-white px-4 py-12">
       <div className="max-w-6xl mx-auto">
         {/* Header Section */}
         <div

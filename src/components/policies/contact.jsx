@@ -33,7 +33,7 @@ export default function ContactUs() {
       value: "Off BKC, Mumbai, India 400070",
       href: "https://www.google.com/maps/place/Code4Bharat/@19.0726494,72.8804081,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c9598ad468b5:0xa355e25756e9a44f!8m2!3d19.0726494!4d72.8804081!16s%2Fg%2F11vyp7wnp7?entry=ttu&g_ep=EgoyMDI0MTIxMS4wIKXMDSoASAFQAw%3D%3D",
       description: "Located in the heart of Mumbai",
-      color: "from-purple-500 to-purple-600"
+      color: "from-sky-500 to-sky-600"
     }
   ];
 
@@ -44,7 +44,7 @@ export default function ContactUs() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 px-4 py-12 mt-10 select-none">
+    <div className="min-h-screen bg-white px-4 py-12">
       <div className="max-w-6xl mx-auto">
         {/* Header Section */}
         <div className={`text-center mb-12 transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>

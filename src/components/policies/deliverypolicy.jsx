@@ -37,7 +37,7 @@ export default function ShippingPolicy() {
       title: "Delivery Timelines",
       content: "Delivery times vary depending on your location and the courier services available.",
       highlight: "Location-based",
-      color: "from-purple-500 to-purple-600"
+      color: "from-sky-500 to-sky-600"
     },
     {
       icon: Truck,
@@ -62,7 +62,7 @@ export default function ShippingPolicy() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 px-4 py-12 mt-10 select-none">
+    <div className="min-h-screen bg-white px-4 py-12">
       <div className="max-w-6xl mx-auto">
         {/* Header Section */}
         <div className={`text-center mb-12 transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
